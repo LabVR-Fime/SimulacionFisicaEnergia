@@ -72,6 +72,7 @@ Un solo `.exe` sirve para VR y para teclado:
 - Archivos clave:
   - `Assets/Components/Scripts/Platform/PlatformModeBootstrap.cs`: decide entre VR y teclado, y corrige la altura.
   - `Assets/Components/Scripts/Platform/DesktopModeController.cs`: controles de teclado y mouse.
+  - `Assets/Components/Scripts/Platform/XRSpawnAligner.cs`: en VR, coloca al jugador en el punto de inicio de cada escena.
   - `Assets/Editor/ProjectSetup/ProjectSetup.cs`: configuración reproducible y builds (menú **LabVR**).
   - `Assets/Editor/ProjectSetup/SceneMigration.cs`: aplica a las escenas los ajustes de XR Origin, física y quiz (menú **LabVR → 0**).
 
@@ -250,6 +251,8 @@ En las dos escenas (`Assets/Scenes/1 UI Inicio.unity` y `Assets/Scenes/2 Fisica 
 | XR Origin (XR Rig) → componente XR Origin | **Tracking Origin Mode** | **Floor** |
 | XR Origin (XR Rig) → componente XR Origin | Camera Y Offset | 1.1176 (solo se usa en modo Device; en Floor se ignora) |
 
+En `2 Fisica Simulacion`, en el **XR Origin (XR Rig)**: *Left Controller* y *Right Controller* **activos**, y `CharacterControllerDriver` en *Locomotion System → move*.
+
 En `2 Fisica Simulacion`, objeto **EJ1 - Character** (el patinador):
 
 | Componente | Ajuste |
@@ -413,6 +416,9 @@ Busca en el log la línea `[ProjectSetup] Build ...: Succeeded`. El código de s
 |---|---|---|
 | En los Acer (y en el `.exe` en general) el usuario aparece ~1.1 m por encima del suelo, aunque SteamVR se vea bien | En Windows, XR arranca **después** de cargar la escena. Cuando corre `XROrigin.Start()` aún no hay subsistemas XR, y `SetupCamera()` se da por inicializado sin aplicar el modo de seguimiento: el *Camera Offset* conserva los 1.1176 m de la escena **más** la altura real del visor | `PlatformModeBootstrap.ReinitializeXROrigins()` reasigna `RequestedTrackingOriginMode` cuando el visor está activo. Además, el XR Origin usa **Floor** de forma explícita. Commits `a5bc646` y `08dd34e` |
 | Círculos o semicírculos azules y rojos alrededor del cursor en modo teclado | El rayo del control sale desde la cámara hacia el cursor y la línea (`XRInteractorLineVisual`) se veía de frente | Se ocultan la línea, la retícula y los modelos del control en modo escritorio. Commit `28d032d` |
+| Al pulsar *Inicio* (escena `2 Fisica Simulacion`) desaparecen los controles | En el repo, *Left Controller* y *Right Controller* estaban guardados como inactivos en esa escena desde el commit `a111b7b` (27 mar 2025) | `SceneMigration` los vuelve a activar |
+| El jugador aparece desplazado del punto de inicio, pegado a una pared o del otro lado | Con OpenXR y Tracking Origin = *Floor*, el origen es el **centro del área de juego** (guardián / Room Setup), no donde está parada la persona | `XRSpawnAligner` coloca la cabeza sobre el XR Origin y la orienta hacia su frente en cada escena |
+| La cabeza atraviesa paredes al moverse con el joystick | El `CharacterController` del rig se quedaba en el centro del rig y no seguía a la cabeza | `CharacterControllerDriver` en *Locomotion System → move*. Caminar físicamente a través de una pared sigue siendo posible, como en cualquier app VR |
 | Error de validación "Gamma Color Space is not supported when using OpenGLES" | OpenXR en Android no permite Gamma + OpenGLES | Android usa **Vulkan** |
 | "At least one interaction profile must be added" | Las features de OpenXR se crean de forma diferida y no se activaban en la primera configuración | `ProjectSetup` llama a `FeatureHelpers.RefreshFeatures()` antes de activarlas |
 | Package Manager: *"Project has invalid dependencies: com.coplaydev.unity-mcp ... git"* | Paquete de desarrollo instalado por git | Se quitó del manifest |
