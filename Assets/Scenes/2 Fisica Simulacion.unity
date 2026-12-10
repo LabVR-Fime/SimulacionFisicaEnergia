@@ -51386,7 +51386,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &226364335
 Transform:
   m_ObjectHideFlags: 0
@@ -53011,6 +53011,7 @@ GameObject:
   m_Component:
   - component: {fileID: 245553431}
   - component: {fileID: 245553432}
+  - component: {fileID: 245553433}
   m_Layer: 0
   m_Name: move
   m_TagString: Untagged
@@ -53076,6 +53077,21 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
+--- !u!114 &245553433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245553430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af6bf904e410ee8479f9093d8830d1f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_LocomotionProvider: {fileID: 245553432}
+  m_MinHeight: 0.5
+  m_MaxHeight: 2.2
 --- !u!1 &254250759
 GameObject:
   m_ObjectHideFlags: 0
@@ -58729,7 +58745,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &349170953
 Transform:
   m_ObjectHideFlags: 0
@@ -200182,13 +200198,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 0.5130001
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: -0.05, z: 0}
+  m_Center: {x: 0, y: 0.33650005, z: 0}
 --- !u!1 &1517122190
 GameObject:
   m_ObjectHideFlags: 0

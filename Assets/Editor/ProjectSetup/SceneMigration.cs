@@ -58,6 +58,31 @@ public static class SceneMigration
             origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
             EditorUtility.SetDirty(origin);
             log.AppendLine($"XR Origin '{origin.name}': Tracking Origin = Floor");
+
+            // Los controles de '2 Fisica Simulacion' quedaron apagados desde el commit a111b7b (mar 2025).
+            foreach (var controller in origin.GetComponentsInChildren<ActionBasedController>(true))
+            {
+                if (controller.gameObject.activeSelf) continue;
+                Undo.RecordObject(controller.gameObject, "Activar control");
+                controller.gameObject.SetActive(true);
+                log.AppendLine($"  '{controller.name}' activado");
+            }
+
+            // Que el CharacterController siga a la cabeza al moverse con el joystick (si no, la cabeza
+            // atraviesa paredes porque el collider se queda en el centro del rig).
+            if (origin.GetComponent<CharacterController>() != null)
+            {
+                foreach (var move in origin.GetComponentsInChildren<ContinuousMoveProviderBase>(true))
+                {
+                    var driver = move.GetComponent<CharacterControllerDriver>();
+                    if (driver == null) driver = Undo.AddComponent<CharacterControllerDriver>(move.gameObject);
+                    driver.locomotionProvider = move;
+                    driver.minHeight = 0.5f;
+                    driver.maxHeight = 2.2f;
+                    EditorUtility.SetDirty(driver);
+                    log.AppendLine($"  CharacterControllerDriver en '{move.name}'");
+                }
+            }
         }
     }
 
