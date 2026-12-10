@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.3722973, g: 0.68280774, b: 0.87282586, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -54179,6 +54178,7 @@ GameObject:
   - component: {fileID: 273188122}
   - component: {fileID: 273188124}
   - component: {fileID: 273188123}
+  - component: {fileID: 273188125}
   m_Layer: 0
   m_Name: GameManager Original
   m_TagString: Untagged
@@ -54261,6 +54261,24 @@ MonoBehaviour:
   - {fileID: 1336693716}
   Door: {fileID: 842947751}
   DoorOpenAngleY: -65
+--- !u!114 &273188125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273188121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c5202fefc68b4b129a3dac9176c5a27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  correctColor: {r: 0.18, g: 0.75, b: 0.28, a: 1}
+  incorrectColor: {r: 0.91, g: 0.25, b: 0.2, a: 1}
+  feedbackDelay: 1.5
+  scoreText: {fileID: 0}
+  restartLabel: Reintentar Quiz
+  correctIndices: 
 --- !u!1 &276680458
 GameObject:
   m_ObjectHideFlags: 0
@@ -68535,7 +68553,7 @@ GameObject:
   m_Component:
   - component: {fileID: 490584877}
   m_Layer: 0
-  m_Name: A
+  m_Name: Rampa_Inicio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98246,6 +98264,7 @@ GameObject:
   - component: {fileID: 804940443}
   - component: {fileID: 804940437}
   - component: {fileID: 804940436}
+  - component: {fileID: 804940445}
   m_Layer: 0
   m_Name: EJ1 - Character
   m_TagString: Untagged
@@ -98355,7 +98374,7 @@ MonoBehaviour:
   m_OnDeactivate:
     m_PersistentCalls:
       m_Calls: []
-  m_AttachTransform: {fileID: 0}
+  m_AttachTransform: {fileID: 1395120491}
   m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 0
   m_MatchAttachPosition: 1
@@ -98412,7 +98431,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804940435}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e5547c5e4eb7c34cb3d0a953440b473, type: 3}
   m_Name: 
@@ -98442,14 +98461,9 @@ MonoBehaviour:
   potentialEnergyText: {fileID: 1517122193}
   thermalEnergyText: {fileID: 2113783665}
   slowMotionScale: 0.2
-  movingObject: {fileID: 804940442}
+  puntoMasBajo: {fileID: 0}
+  alturaFondoY: -0.41032505
   heightText: {fileID: 1175657896}
-  realMaxHeight: 8.95
-  realMinHeight: 0
-  unityMaxHeight: 0.4
-  unityMinHeight: -0.4
-  rampaInicio: {fileID: 490584877}
-  rampaFin: {fileID: 1556137526}
 --- !u!54 &804940438
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -98472,7 +98486,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 120
@@ -98563,6 +98577,7 @@ Transform:
   m_Children:
   - {fileID: 629724815}
   - {fileID: 287934481}
+  - {fileID: 1395120491}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &804940443
@@ -98589,7 +98604,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804940435}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b3b49cc8aa9fe42b4c77de58c30ebe, type: 3}
   m_Name: 
@@ -98621,6 +98636,30 @@ MonoBehaviour:
   gravitySlider: {fileID: 0}
   massSlider: {fileID: 0}
   speedSlider: {fileID: 0}
+--- !u!114 &804940445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804940435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e834d9952c012c448a3e6fb16720c196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enableSurfaceAlignment: 1
+  rayDistance: 0.5
+  alignmentSpeed: 12
+  surfaceLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  enableAutoRespawn: 1
+  floorYThreshold: -0.91032505
+  maxDistance: 6
+  respawnDelay: 1
+  grabHapticIntensity: 0.5
+  grabHapticDuration: 0.1
 --- !u!1 &805538402
 GameObject:
   m_ObjectHideFlags: 0
@@ -140950,6 +140989,8 @@ MonoBehaviour:
   m_StopLineAtSelection: 1
   m_SnapEndpointIfAvailable: 1
   m_LineBendRatio: 0.9
+  m_BendingEnabledInteractionLayers:
+    m_Bits: 4294967295
   m_OverrideInteractorLineOrigin: 1
   m_LineOriginTransform: {fileID: 0}
   m_LineOriginOffset: 0
@@ -141159,6 +141200,7 @@ MonoBehaviour:
   m_HitDetectionType: 0
   m_SphereCastRadius: 0.1
   m_ConeCastAngle: 6
+  m_LiveConeCastDebugVisuals: 0
   m_RaycastMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -148575,9 +148617,9 @@ MonoBehaviour:
   m_HandleRect: {fileID: 691785772}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 30
+  m_MaxValue: 100
   m_WholeNumbers: 1
-  m_Value: 0
+  m_Value: 50
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -158661,6 +158703,7 @@ GameObject:
   - component: {fileID: 1225333624}
   - component: {fileID: 1225333625}
   - component: {fileID: 1225333626}
+  - component: {fileID: 1225333627}
   m_Layer: 0
   m_Name: GameManager Original
   m_TagString: Untagged
@@ -158743,6 +158786,24 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &1225333627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225333623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c5202fefc68b4b129a3dac9176c5a27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  correctColor: {r: 0.18, g: 0.75, b: 0.28, a: 1}
+  incorrectColor: {r: 0.91, g: 0.25, b: 0.2, a: 1}
+  feedbackDelay: 1.5
+  scoreText: {fileID: 0}
+  restartLabel: Reintentar Quiz
+  correctIndices: 
 --- !u!1 &1225752937
 GameObject:
   m_ObjectHideFlags: 0
@@ -159252,7 +159313,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 597025747}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
+  m_MaxValue: 100
   m_WholeNumbers: 1
   m_Value: 0
   m_OnValueChanged:
@@ -183589,6 +183650,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1391038690}
   m_CullTransparentMesh: 1
+--- !u!1 &1395120490
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1395120491}
+  m_Layer: 0
+  m_Name: AttachTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1395120491
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395120490}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 15.27905, y: 12.599872, z: 14.661669}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 804940442}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1400605280
 GameObject:
   m_ObjectHideFlags: 0
@@ -200016,7 +200108,6 @@ GameObject:
   - component: {fileID: 1515478258}
   - component: {fileID: 1515478257}
   - component: {fileID: 1515478260}
-  - component: {fileID: 1515478261}
   m_Layer: 0
   m_Name: XR Origin (XR Rig)
   m_TagString: Player
@@ -200053,7 +200144,7 @@ MonoBehaviour:
   m_Camera: {fileID: 1974822193}
   m_OriginBaseGameObject: {fileID: 1515478256}
   m_CameraFloorOffsetObject: {fileID: 1223643173}
-  m_RequestedTrackingOriginMode: 0
+  m_RequestedTrackingOriginMode: 2
   m_CameraYOffset: 1.1176
 --- !u!4 &1515478259
 Transform:
@@ -200098,34 +200189,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: -0.05, z: 0}
---- !u!114 &1515478261
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1515478256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a122f683984e0914ea748068b0589c32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerBody: {fileID: 1515478259}
-  cameraTransform: {fileID: 1974822190}
-  lookAction:
-    m_UseReference: 1
-    m_Action:
-      m_Name: Look
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: cdcf1e0f-21db-49ab-853b-e81bfe0ecf74
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-    m_Reference: {fileID: 2380815929344544722, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  sensitivity: 0.2
-  maxLookAngle: 85
 --- !u!1 &1517122190
 GameObject:
   m_ObjectHideFlags: 0
@@ -220736,6 +220799,7 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
 --- !u!114 &1802284490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231053,6 +231117,7 @@ MonoBehaviour:
   m_RepeatRate: 0.1
   m_TrackedDeviceDragThresholdMultiplier: 1.4
   m_TrackedScrollDeltaMultiplier: 5
+  m_BypassUIToolkitEvents: 0
   m_ActiveInputMode: 0
   m_MaxTrackedDeviceRaycastDistance: 1000
   m_EnableXRInput: 1
@@ -233928,6 +233993,8 @@ MonoBehaviour:
   m_StopLineAtSelection: 0
   m_SnapEndpointIfAvailable: 1
   m_LineBendRatio: 0.9
+  m_BendingEnabledInteractionLayers:
+    m_Bits: 4294967295
   m_OverrideInteractorLineOrigin: 1
   m_LineOriginTransform: {fileID: 0}
   m_LineOriginOffset: 0
@@ -234137,6 +234204,7 @@ MonoBehaviour:
   m_HitDetectionType: 0
   m_SphereCastRadius: 0.1
   m_ConeCastAngle: 6
+  m_LiveConeCastDebugVisuals: 0
   m_RaycastMask:
     serializedVersion: 2
     m_Bits: 4294967295
