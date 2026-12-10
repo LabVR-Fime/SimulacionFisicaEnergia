@@ -77,7 +77,7 @@ MonoBehaviour:
   m_AutomaticLoading: 0
   m_AutomaticRunning: 0
   m_Loaders:
-  - {fileID: 11400000, guid: 067b916f38622ed4cb5ebffbb81e0325, type: 2}
+  - {fileID: 11400000, guid: 9754af7ede61c4c0d8b8126efe09fe53, type: 2}
 --- !u!114 &7386755088932432464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91,7 +91,7 @@ MonoBehaviour:
   m_Name: Standalone Settings
   m_EditorClassIdentifier: 
   m_LoaderManagerInstance: {fileID: 8545597632430112510}
-  m_InitManagerOnStart: 1
+  m_InitManagerOnStart: 0
 --- !u!114 &8545597632430112510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,4 +108,4 @@ MonoBehaviour:
   m_AutomaticLoading: 0
   m_AutomaticRunning: 0
   m_Loaders:
-  - {fileID: 11400000, guid: 067b916f38622ed4cb5ebffbb81e0325, type: 2}
+  - {fileID: 11400000, guid: 9754af7ede61c4c0d8b8126efe09fe53, type: 2}
