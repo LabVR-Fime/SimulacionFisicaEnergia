@@ -9,7 +9,7 @@ using UnityEngine.XR.Management;
 /// <summary>
 /// Decide al iniciar si la simulacion corre en VR o en modo escritorio (teclado y mouse).
 ///
-/// - Android (Quest 2 / 3 / 3S standalone): XR se inicializa solo; este script no hace nada.
+/// - Android (Quest 2 / 3 / 3S standalone): XR se inicializa solo; aqui solo se coloca al jugador en el punto de inicio.
 /// - PC (Windows): XR se inicializa manualmente aqui.
 ///     * Sin argumentos: intenta VR (OpenXR: SteamVR, Meta Link, WMR). Si no hay visor, cae a modo escritorio.
 ///     * "-teclado" o "-desktop": fuerza modo escritorio.
@@ -47,13 +47,22 @@ public class PlatformModeBootstrap : MonoBehaviour
         if (IsDesktopMode)
             EnterDesktopMode($"escena '{scene.name}'");
         else
-            ReinitializeXROrigins();
+            OnVRSceneReady();
+    }
+
+    static void OnVRSceneReady()
+    {
+        ReinitializeXROrigins();
+        XRSpawnAligner.AlignAll();
     }
 
     IEnumerator Start()
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
         // En Quest el XR Plug-in Management inicializa OpenXR al arrancar.
+        IsDesktopMode = false;
+        modeDecided = true;
+        XRSpawnAligner.AlignAll();
         yield break;
 #else
         bool forceDesktop = HasArg("-teclado") || HasArg("-desktop");
@@ -101,7 +110,7 @@ public class PlatformModeBootstrap : MonoBehaviour
         {
             IsDesktopMode = false;
             modeDecided = true;
-            ReinitializeXROrigins();
+            OnVRSceneReady();
             Debug.Log($"[PlatformMode] Modo VR activo ({XRSettings.loadedDeviceName}).");
             yield break;
         }
