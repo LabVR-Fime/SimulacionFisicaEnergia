@@ -251,7 +251,7 @@ En las dos escenas (`Assets/Scenes/1 UI Inicio.unity` y `Assets/Scenes/2 Fisica 
 | XR Origin (XR Rig) → componente XR Origin | **Tracking Origin Mode** | **Floor** |
 | XR Origin (XR Rig) → componente XR Origin | Camera Y Offset | 1.1176 (solo se usa en modo Device; en Floor se ignora) |
 | XR Origin (XR Rig) → Transform | **Scale** | **1** (estaba en 0.492). *Position Y* = piso: -1.343 en `2 Fisica Simulacion`; -2.768 en `1 UI Inicio` (panel de inicio a 1.4 m) |
-| Left/Right Hand With Colliders | Scale | ×0.492, para que las manos conserven su tamaño |
+| Left/Right Hand With Colliders | Scale | **1** (el prefab Oculus Hands es de tamaño real) |
 
 En `2 Fisica Simulacion`, en el **XR Origin (XR Rig)**: *Left Controller* y *Right Controller* **activos**, y `CharacterControllerDriver` en *Locomotion System → move*.
 
@@ -421,7 +421,7 @@ Busca en el log la línea `[ProjectSetup] Build ...: Succeeded`. El código de s
 | Al pulsar *Inicio* (escena `2 Fisica Simulacion`) desaparecen los controles | En el repo, *Left Controller* y *Right Controller* estaban guardados como inactivos en esa escena desde el commit `a111b7b` (27 mar 2025) | `SceneMigration` los vuelve a activar |
 | El jugador aparece desplazado del punto de inicio, pegado a una pared o del otro lado | Con OpenXR y Tracking Origin = *Floor*, el origen es el **centro del área de juego** (guardián / Room Setup), no donde está parada la persona | `XRSpawnAligner` coloca la cabeza sobre el XR Origin y la orienta hacia su frente en cada escena |
 | La cabeza atraviesa paredes al moverse con el joystick | El `CharacterController` del rig se quedaba en el centro del rig y no seguía a la cabeza | `CharacterControllerDriver` en *Locomotion System → move*. Caminar físicamente a través de una pared sigue siendo posible, como en cualquier app VR |
-| El jugador se siente chaparro (mide la mitad) | El XR Origin tenía **escala 0.492** y estaba 25 cm sobre el piso. La sala está a escala real | `SceneMigration` pone el rig a escala 1 sobre el piso (`Piso salon`, y = -1.343), compensa el tamaño de las manos y ajusta el `CharacterController` (1.7 m, radio 0.25) |
+| El jugador se siente chaparro (mide la mitad) | El XR Origin tenía **escala 0.492** y estaba 25 cm sobre el piso. La sala está a escala real | `SceneMigration` pone el rig a escala 1 sobre el piso (`Piso salon`, y = -1.343), deja las manos a escala 1 (tamaño real) y ajusta el `CharacterController` (1.7 m, radio 0.25) |
 | Al terminar el quiz la puerta gira pero no deja pasar | La pared `Pared Puerta 3` tenía, además de su MeshCollider con el hueco, un BoxCollider que tapaba la pared completa. Y a -65° la hoja quedaba en diagonal | `SceneMigration` apaga ese BoxCollider y abre la puerta a -90°. `QuizFeedback` abre la puerta al **terminar** el quiz |
 | Error de validación "Gamma Color Space is not supported when using OpenGLES" | OpenXR en Android no permite Gamma + OpenGLES | Android usa **Vulkan** |
 | "At least one interaction profile must be added" | Las features de OpenXR se crean de forma diferida y no se activaban en la primera configuración | `ProjectSetup` llama a `FeatureHelpers.RefreshFeatures()` antes de activarlas |
@@ -478,6 +478,15 @@ Decisiones:
 - **Quiz:** el `GameManager` del repo se conserva porque también controla instrucciones y puertas. `QuizFeedback` se agrega solo en los paneles de preguntas, detecta la respuesta correcta de los `OnClick` existentes y apaga esas llamadas para controlar el avance.
 - **Modo escritorio de oct 2025** (`DesktopMouseLook`, cambios a `PlayerController` y a las input actions): reemplazado por `DesktopModeController`. Se guardó tal cual en la rama `respaldo/escritorio-oct-2025`.
 - **Unity** pasó de 2022.3.12f1 a **2022.3.62f3**.
+
+### Pendiente heredado del repo: Práctica 2
+
+La Práctica 2 (el salón detrás de la puerta) **quedó sin terminar en el repo**. Se agregó en el commit `372451e` (4 mar 2025, "Nueva practica agregada"), cuya descripción dice *"Funciones basicas por agregar"*, y ningún commit posterior la completó:
+
+- Tiene los paneles copiados de la Práctica 1 (instrucciones, quiz, pausa/play/reset, gráfica), pero **no tiene rampa ni patinador** ni ningún script que mueva la simulación. Solo hay dos esferas estáticas (`Modelos/Obj1`, `Obj2`) y unos límites de rampa.
+- El script `practica_colliders.cs` (pausa, reset y cámara lenta para un objeto) se creó para ella, pero no está puesto en ningún objeto.
+- Su quiz tiene las mismas respuestas detectadas que la Práctica 1 (A, C, A): probablemente se copió sin cambiar.
+- En la rama `Test` (abr 2025) hay pruebas de otro script de física (`MassScript2/PhysicsSimulator.cs`) que nunca se unieron a `Emmanuel_test`.
 
 ### Lista de pruebas antes del release
 

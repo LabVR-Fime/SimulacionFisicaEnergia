@@ -103,18 +103,19 @@ public static class SceneMigration
 
         if (!Mathf.Approximately(oldScale, 1f))
         {
-            // Las manos se diseñaron a la escala anterior: conservar su tamaño en el mundo.
-            foreach (var controller in origin.GetComponentsInChildren<ActionBasedController>(true))
-                foreach (Transform child in controller.transform)
-                    if (child.name.Contains("Hand"))
-                    {
-                        Undo.RecordObject(child, "Escala de mano");
-                        child.localScale *= oldScale;
-                        log.AppendLine($"  mano '{child.name}' x{oldScale:F3} (mismo tamaño en el mundo)");
-                    }
             t.localScale = Vector3.one;
             log.AppendLine($"XR Origin '{origin.name}': escala {oldScale:F3} -> 1");
         }
+
+        // Manos (Oculus Hands): el prefab está a tamaño real con escala 1.
+        foreach (var controller in origin.GetComponentsInChildren<ActionBasedController>(true))
+            foreach (Transform child in controller.transform)
+                if (child.name.Contains("Hand") && child.localScale != Vector3.one)
+                {
+                    Undo.RecordObject(child, "Escala de mano");
+                    child.localScale = Vector3.one;
+                    log.AppendLine($"  mano '{child.name}': escala 1 (tamaño real)");
+                }
 
         // Altura: sobre el piso real; si la escena no tiene piso, por la altura de su panel de UI.
         float? floor = FindFloorBelow(origin);
