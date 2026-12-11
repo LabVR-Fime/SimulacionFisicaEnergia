@@ -5,6 +5,16 @@ Proyecto Unity **2022.3.62f3** con **OpenXR** y XR Interaction Toolkit 2.6.4.
 
 > 📘 Guía completa (Oasis/SteamVR, Quest, configuración manual de Unity, problemas conocidos): [docs/GUIA-VR.md](docs/GUIA-VR.md)
 
+## Versiones
+
+| Versión | Qué es |
+|---|---|
+| **v1.0.0** | Primera versión estable: unifica las dos anteriores, OpenXR (Quest 2/3/3S, Acer WMR con SteamVR + Oasis, teclado y mouse) |
+| v0.2.0 | Versión de servicio social (ago–dic 2026), trabajada fuera del repo a partir de `c673b60`. Rama `version-0.2-servicio-social` |
+| v0.1.0 | Versión del laboratorio (ene–may 2025), commit `3772e42` de `Emmanuel_test` |
+
+Las versiones 0.x se conservan como historial (pre-releases, solo código).
+
 ## Plataformas
 
 | Build | Archivo | Visores / uso |
