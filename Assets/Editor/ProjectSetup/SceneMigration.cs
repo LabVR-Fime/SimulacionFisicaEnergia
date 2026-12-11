@@ -40,6 +40,7 @@ public static class SceneMigration
             SetupXROrigins();
             SetupSkaters();
             SetupQuizzes();
+            OpenDoorways();
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -54,6 +55,8 @@ public static class SceneMigration
     {
         foreach (var origin in Object.FindObjectsOfType<XROrigin>(true))
         {
+            FixRigScale(origin);
+
             Undo.RecordObject(origin, "Floor");
             origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
             EditorUtility.SetDirty(origin);
@@ -87,6 +90,107 @@ public static class SceneMigration
     }
 
     // ---------- Física del patinador ----------
+
+    // El rig estaba a escala 0.492: en VR (modo Floor) la persona medía la mitad. La sala está a escala real
+    // (puertas de 2 m, paneles a ~1.4 m del piso), así que el rig va a escala 1 y apoyado en el piso.
+    const float PanelHeightAboveFloor = 1.4f;
+
+    static void FixRigScale(XROrigin origin)
+    {
+        var t = origin.transform;
+        float oldScale = t.localScale.y;
+        Undo.RecordObject(t, "Escala del rig");
+
+        if (!Mathf.Approximately(oldScale, 1f))
+        {
+            // Las manos se diseñaron a la escala anterior: conservar su tamaño en el mundo.
+            foreach (var controller in origin.GetComponentsInChildren<ActionBasedController>(true))
+                foreach (Transform child in controller.transform)
+                    if (child.name.Contains("Hand"))
+                    {
+                        Undo.RecordObject(child, "Escala de mano");
+                        child.localScale *= oldScale;
+                        log.AppendLine($"  mano '{child.name}' x{oldScale:F3} (mismo tamaño en el mundo)");
+                    }
+            t.localScale = Vector3.one;
+            log.AppendLine($"XR Origin '{origin.name}': escala {oldScale:F3} -> 1");
+        }
+
+        // Altura: sobre el piso real; si la escena no tiene piso, por la altura de su panel de UI.
+        float? floor = FindFloorBelow(origin);
+        if (floor == null)
+        {
+            var panel = Object.FindObjectsOfType<UnityEngine.UI.Image>(true)
+                .FirstOrDefault(i => i.gameObject.activeInHierarchy && i.name.StartsWith("Panel"));
+            if (panel != null)
+            {
+                var c = new Vector3[4]; panel.rectTransform.GetWorldCorners(c);
+                floor = (c[0].y + c[2].y) / 2f - PanelHeightAboveFloor;
+                log.AppendLine($"  sin piso: altura tomada del panel '{panel.name}'");
+            }
+        }
+        if (floor != null)
+        {
+            var p = t.position; p.y = floor.Value; t.position = p;
+            log.AppendLine($"  XR Origin y = {floor.Value:F3}");
+        }
+
+        var cc = origin.GetComponent<CharacterController>();
+        if (cc != null)
+        {
+            Undo.RecordObject(cc, "CharacterController");
+            cc.height = 1.7f;
+            cc.radius = 0.25f;
+            cc.center = new Vector3(0f, cc.height / 2f + cc.skinWidth, 0f);
+            log.AppendLine("  CharacterController: alto 1.7, radio 0.25");
+        }
+        EditorUtility.SetDirty(t);
+    }
+
+    static float? FindFloorBelow(XROrigin origin)
+    {
+        Physics.SyncTransforms();
+        var start = origin.transform.position + Vector3.up * 0.5f;
+        foreach (var h in Physics.RaycastAll(start, Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
+            if (!h.collider.transform.IsChildOf(origin.transform))
+                return h.point.y;
+        return null;
+    }
+
+    // ---------- Puertas ----------
+
+    // Las paredes con puerta tienen un MeshCollider con el hueco y además un BoxCollider que tapa la pared
+    // completa: aunque la puerta gire, no se puede pasar. Se apaga ese BoxCollider.
+    static void OpenDoorways()
+    {
+        // A -65° la hoja abierta queda en diagonal y tapa el paso del otro lado: abrir a 90°.
+        foreach (var gm in Object.FindObjectsOfType<GameManager>(true).Where(g => g.Door != null && Mathf.Approximately(g.DoorOpenAngleY, -65f)))
+        {
+            Undo.RecordObject(gm, "Puerta a 90");
+            gm.DoorOpenAngleY = -90f;
+            EditorUtility.SetDirty(gm);
+            log.AppendLine($"Puerta: '{AnimationUtility.CalculateTransformPath(gm.transform, null)}' abre a -90°");
+        }
+
+        var doors = Object.FindObjectsOfType<GameManager>(true).Where(g => g.Door != null).Select(g => g.Door).Distinct();
+        foreach (var door in doors)
+        {
+            var renderers = door.GetComponentsInChildren<Renderer>(true);
+            if (renderers.Length == 0) continue;
+            var b = renderers.Select(r => r.bounds).Aggregate((a, x) => { a.Encapsulate(x); return a; });
+
+            foreach (var box in Object.FindObjectsOfType<BoxCollider>(true))
+            {
+                if (box.transform.IsChildOf(door.transform) || !box.enabled) continue;
+                if (box.GetComponent<MeshCollider>() == null) continue;   // solo paredes que tienen su malla con hueco
+                if (!box.bounds.Contains(b.center)) continue;
+                Undo.RecordObject(box, "Abrir hueco de puerta");
+                box.enabled = false;
+                EditorUtility.SetDirty(box);
+                log.AppendLine($"Puerta '{door.name}': BoxCollider de '{AnimationUtility.CalculateTransformPath(box.transform, null)}' apagado");
+            }
+        }
+    }
 
     static void SetupSkaters()
     {

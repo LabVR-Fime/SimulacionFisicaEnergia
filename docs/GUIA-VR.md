@@ -250,6 +250,8 @@ En las dos escenas (`Assets/Scenes/1 UI Inicio.unity` y `Assets/Scenes/2 Fisica 
 |---|---|---|
 | XR Origin (XR Rig) → componente XR Origin | **Tracking Origin Mode** | **Floor** |
 | XR Origin (XR Rig) → componente XR Origin | Camera Y Offset | 1.1176 (solo se usa en modo Device; en Floor se ignora) |
+| XR Origin (XR Rig) → Transform | **Scale** | **1** (estaba en 0.492). *Position Y* = piso: -1.343 en `2 Fisica Simulacion`; -2.768 en `1 UI Inicio` (panel de inicio a 1.4 m) |
+| Left/Right Hand With Colliders | Scale | ×0.492, para que las manos conserven su tamaño |
 
 En `2 Fisica Simulacion`, en el **XR Origin (XR Rig)**: *Left Controller* y *Right Controller* **activos**, y `CharacterControllerDriver` en *Locomotion System → move*.
 
@@ -419,6 +421,8 @@ Busca en el log la línea `[ProjectSetup] Build ...: Succeeded`. El código de s
 | Al pulsar *Inicio* (escena `2 Fisica Simulacion`) desaparecen los controles | En el repo, *Left Controller* y *Right Controller* estaban guardados como inactivos en esa escena desde el commit `a111b7b` (27 mar 2025) | `SceneMigration` los vuelve a activar |
 | El jugador aparece desplazado del punto de inicio, pegado a una pared o del otro lado | Con OpenXR y Tracking Origin = *Floor*, el origen es el **centro del área de juego** (guardián / Room Setup), no donde está parada la persona | `XRSpawnAligner` coloca la cabeza sobre el XR Origin y la orienta hacia su frente en cada escena |
 | La cabeza atraviesa paredes al moverse con el joystick | El `CharacterController` del rig se quedaba en el centro del rig y no seguía a la cabeza | `CharacterControllerDriver` en *Locomotion System → move*. Caminar físicamente a través de una pared sigue siendo posible, como en cualquier app VR |
+| El jugador se siente chaparro (mide la mitad) | El XR Origin tenía **escala 0.492** y estaba 25 cm sobre el piso. La sala está a escala real | `SceneMigration` pone el rig a escala 1 sobre el piso (`Piso salon`, y = -1.343), compensa el tamaño de las manos y ajusta el `CharacterController` (1.7 m, radio 0.25) |
+| Al terminar el quiz la puerta gira pero no deja pasar | La pared `Pared Puerta 3` tenía, además de su MeshCollider con el hueco, un BoxCollider que tapaba la pared completa. Y a -65° la hoja quedaba en diagonal | `SceneMigration` apaga ese BoxCollider y abre la puerta a -90°. `QuizFeedback` abre la puerta al **terminar** el quiz |
 | Error de validación "Gamma Color Space is not supported when using OpenGLES" | OpenXR en Android no permite Gamma + OpenGLES | Android usa **Vulkan** |
 | "At least one interaction profile must be added" | Las features de OpenXR se crean de forma diferida y no se activaban en la primera configuración | `ProjectSetup` llama a `FeatureHelpers.RefreshFeatures()` antes de activarlas |
 | Package Manager: *"Project has invalid dependencies: com.coplaydev.unity-mcp ... git"* | Paquete de desarrollo instalado por git | Se quitó del manifest |

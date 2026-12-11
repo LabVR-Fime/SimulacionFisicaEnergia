@@ -186,8 +186,6 @@ public class QuizFeedback : MonoBehaviour
         for (int i = 0; i < levels.Length; i++)
             if (levels[i] != null) levels[i].SetActive(i == 1);
         currentLevel = 1;
-
-        OpenDoor(true);
     }
 
     public void RestartQuiz()
@@ -222,7 +220,11 @@ public class QuizFeedback : MonoBehaviour
         if (currentLevel < levels.Length && levels[currentLevel] != null)
         {
             levels[currentLevel].SetActive(true);
-            if (currentLevel == levels.Length - 1) ShowScore();
+            if (currentLevel == levels.Length - 1)
+            {
+                ShowScore();
+                OpenDoor(true);
+            }
         }
         isAnswering = false;
     }
@@ -263,7 +265,7 @@ public class QuizFeedback : MonoBehaviour
         scoreText.text = $"¡Felicidades!\nFinalizaste el Quiz\n\n<b>Calificación: {score} / {totalQuestions} ({pct}%)</b>\n<size=75%>{msg}</size>";
     }
 
-    // Mismo comportamiento que GameManager: la puerta se abre al avanzar.
+    // La puerta (GameManager.Door) se abre al terminar el quiz y se queda abierta.
     private void OpenDoor(bool open)
     {
         if (gameManager.Door == null) return;

@@ -36745,7 +36745,7 @@ MonoBehaviour:
   - {fileID: 76346195}
   - {fileID: 232145905}
   Door: {fileID: 802217602}
-  DoorOpenAngleY: -65
+  DoorOpenAngleY: -90
 --- !u!1 &22048002
 GameObject:
   m_ObjectHideFlags: 0
@@ -45363,7 +45363,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 7.308334, y: 2.4981349, z: 0.13908368}
   m_Center: {x: 3.6541657, y: 1.2490679, z: -0.069541276}
@@ -51972,15 +51972,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7072478885644867327, guid: 88501da8921d3ad4890e2bc380303335, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.0072231
+      value: 0.49511555
       objectReference: {fileID: 0}
     - target: {fileID: 7072478885644867327, guid: 88501da8921d3ad4890e2bc380303335, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.0072231
+      value: 0.49511555
       objectReference: {fileID: 0}
     - target: {fileID: 7072478885644867327, guid: 88501da8921d3ad4890e2bc380303335, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.0072231
+      value: 0.49511555
       objectReference: {fileID: 0}
     - target: {fileID: 7072478885644867327, guid: 88501da8921d3ad4890e2bc380303335, type: 3}
       propertyPath: m_LocalPosition.x
@@ -54276,7 +54276,7 @@ MonoBehaviour:
   - {fileID: 2048759681}
   - {fileID: 1336693716}
   Door: {fileID: 842947751}
-  DoorOpenAngleY: -65
+  DoorOpenAngleY: -90
 --- !u!114 &273188125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63153,15 +63153,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3240524871626806228, guid: 3dc655bcae7c649468580b978357ed00, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.0072231
+      value: 0.49511555
       objectReference: {fileID: 0}
     - target: {fileID: 3240524871626806228, guid: 3dc655bcae7c649468580b978357ed00, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.0072231
+      value: 0.49511555
       objectReference: {fileID: 0}
     - target: {fileID: 3240524871626806228, guid: 3dc655bcae7c649468580b978357ed00, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.0072231
+      value: 0.49511555
       objectReference: {fileID: 0}
     - target: {fileID: 3240524871626806228, guid: 3dc655bcae7c649468580b978357ed00, type: 3}
       propertyPath: m_LocalPosition.x
@@ -158765,7 +158765,7 @@ MonoBehaviour:
   - {fileID: 1544170510}
   - {fileID: 717856621}
   Door: {fileID: 842947751}
-  DoorOpenAngleY: -65
+  DoorOpenAngleY: -90
 --- !u!328 &1225333626
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -173718,7 +173718,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 7.308334, y: 2.4981349, z: 0.13908368}
   m_Center: {x: 3.6541648, y: 1.2490679, z: -0.0695408}
@@ -182114,7 +182114,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   Door: {fileID: 842947751}
-  DoorOpenAngleY: -65
+  DoorOpenAngleY: -90
 --- !u!1 &1364740546
 GameObject:
   m_ObjectHideFlags: 0
@@ -200171,8 +200171,8 @@ Transform:
   m_GameObject: {fileID: 1515478256}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.109, y: -1.098, z: -26.14}
-  m_LocalScale: {x: 0.4915649, y: 0.4915649, z: 0.4915649}
+  m_LocalPosition: {x: -3.109, y: -1.3433589, z: -26.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1223643174}
@@ -200198,13 +200198,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 0.5130001
-  m_Radius: 0.5
+  m_Height: 0.513
+  m_Radius: 0.25
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.33650005, z: 0}
+  m_Center: {x: 0, y: 0.3365, z: 0}
 --- !u!1 &1517122190
 GameObject:
   m_ObjectHideFlags: 0
@@ -203147,7 +203147,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   Door: {fileID: 842947751}
-  DoorOpenAngleY: -65
+  DoorOpenAngleY: -90
 --- !u!1 &1585917481
 GameObject:
   m_ObjectHideFlags: 0
